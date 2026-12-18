@@ -392,138 +392,96 @@
             margin-top: 1rem; line-height: 1.55;
         }
 
-        /* ---------- Intelligence cards ---------- */
-        .intel-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+        /* ---------- Market: cargoes and open vessels ---------- */
+        .mk-map {
+            height: 460px; margin-bottom: 1.5rem;
+            border: 1px solid var(--line); border-radius: 4px;
+            background: #cfe1eb; position: relative; z-index: 0; overflow: hidden;
         }
-        .intel-card {
-            display: flex; flex-direction: column;
-            background: var(--paper); border: 1px solid var(--line);
-            border-left: 3px solid var(--line);
-            padding: 1.75rem; border-radius: 4px;
-            color: inherit; text-decoration: none;
-            transition: border-left-color .2s, transform .15s;
+        .mk-map .leaflet-container { background: #cfe1eb; font-family: inherit; height: 100%; }
+        .mk-map-note {
+            position: absolute; left: 1rem; bottom: .8rem; z-index: 500;
+            font-size: .78rem; color: var(--muted);
+            background: rgba(255,255,255,.9); padding: .3rem .6rem; border-radius: 3px;
         }
-        .intel-card:hover {
-            border-left-color: var(--accent);
-            transform: translateY(-2px);
+        .mk-bar {
+            display: flex; flex-wrap: wrap; gap: .9rem; align-items: center;
+            margin-bottom: 1.25rem;
         }
-        .intel-card .intel-date {
-            font-size: .72rem; font-weight: 600;
-            text-transform: uppercase; letter-spacing: .15em;
-            color: var(--accent); margin-bottom: .65rem;
-        }
-        .intel-card h3 {
-            font-size: 1.05rem; font-weight: 600;
-            color: var(--ink); margin-bottom: .65rem;
-            line-height: 1.35; letter-spacing: -0.01em;
-        }
-        .intel-card p {
-            font-size: .9rem; color: var(--muted);
-            line-height: 1.6; margin-bottom: .9rem;
-            flex: 1;
-        }
-        .intel-card .intel-link {
-            font-size: .82rem; font-weight: 600; color: var(--accent);
-        }
-
-        /* ---------- Market Pulse ---------- */
-        .news-grid {
-            display: grid; grid-template-columns: 1fr; gap: 1rem;
-            margin-bottom: 3rem;
-        }
-        .news-card {
-            background: var(--paper); border: 1px solid var(--line);
-            padding: 1.5rem 1.75rem; border-radius: 4px;
-            border-left: 3px solid var(--line);
-            transition: border-left-color .2s;
-        }
-        .news-card:hover { border-left-color: var(--accent); }
-        .news-date {
-            font-size: .75rem; font-weight: 600;
-            text-transform: uppercase; letter-spacing: .15em;
-            color: var(--accent); margin-bottom: .5rem;
-        }
-        .news-text {
-            color: var(--text); line-height: 1.65;
-            font-size: .98rem;
-            white-space: pre-wrap;
-        }
-        .news-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
-        .news-tag {
-            font-size: .7rem; font-weight: 600;
-            color: var(--accent); background: var(--accent-soft);
-            padding: .25rem .6rem; border-radius: 100px;
-            text-transform: lowercase;
-        }
-        .news-toggle {
-            display: inline-flex; align-items: center; gap: .35rem;
-            background: none; border: none; cursor: pointer;
-            color: var(--muted); font-family: inherit; font-size: .85rem;
-            padding: .5rem 0; margin-top: .5rem;
-        }
-        .news-toggle:hover { color: var(--accent); }
-        .news-toggle svg { width: 12px; height: 12px; transition: transform .2s; }
-        .news-toggle.open svg { transform: rotate(90deg); }
-        .news-original {
-            display: none;
-            margin-top: .5rem; padding: 1rem;
-            background: var(--paper-alt); border-radius: 3px;
-            font-size: .92rem; color: var(--muted);
-            line-height: 1.6; white-space: pre-wrap;
-        }
-        .news-original.show { display: block; }
-        .news-link {
-            display: inline-block; margin-top: .75rem;
-            font-size: .85rem; font-weight: 600;
-            color: var(--accent);
-        }
-
-        .pulse-subscribe {
-            background: var(--ink); color: #fff;
-            padding: 2.25rem; border-radius: 4px;
-        }
-        .pulse-subscribe .lbl {
-            font-size: .75rem; font-weight: 600;
-            text-transform: uppercase; letter-spacing: .2em;
-            color: #6fb8cc; margin-bottom: .75rem;
-        }
-        .pulse-subscribe h3 {
-            font-size: 1.35rem; font-weight: 600;
-            color: #fff; margin-bottom: .6rem;
-        }
-        .pulse-subscribe p {
-            color: #a3b0c4; font-size: .95rem;
-            margin-bottom: 1.5rem; line-height: 1.6;
-        }
-        .pulse-form {
-            display: flex; flex-wrap: wrap; gap: .6rem;
-        }
-        .pulse-form input {
-            flex: 1 1 220px; min-width: 0;
+        .mk-bar .inquiry-tabs { margin-bottom: 0; }
+        .mk-search {
+            flex: 1 1 240px; min-width: 0;
             font-family: inherit; font-size: .95rem;
-            padding: .8rem 1rem;
-            background: rgba(255,255,255,.06);
-            border: 1px solid rgba(255,255,255,.15);
-            border-radius: 3px; color: #fff;
+            padding: .75rem .9rem;
+            background: var(--paper); border: 1px solid var(--line); border-radius: 3px;
+            color: var(--ink);
         }
-        .pulse-form input::placeholder { color: rgba(255,255,255,.5); }
-        .pulse-form input:focus {
-            outline: none; border-color: #6fb8cc;
-            background: rgba(255,255,255,.1);
+        .mk-search:focus { outline: none; border-color: var(--accent); }
+        .mk-port {
+            display: none; align-items: center; gap: .5rem;
+            font-family: inherit; font-size: .85rem; font-weight: 600;
+            color: var(--accent); background: var(--accent-soft);
+            border: none; border-radius: 100px; padding: .5rem .95rem; cursor: pointer;
         }
-        .pulse-form button {
-            background: var(--accent); color: #fff;
-            border: none; padding: .8rem 1.5rem;
-            font-family: inherit; font-size: .9rem; font-weight: 600;
-            border-radius: 3px; cursor: pointer;
+        .mk-port.on { display: inline-flex; }
+        .mk-count { font-size: .88rem; color: var(--muted); margin-bottom: 1rem; }
+        .mk-list { display: grid; gap: .6rem; }
+        .mk-row {
+            display: grid; grid-template-columns: 1.3fr 1.7fr 1fr auto; gap: 1.25rem;
+            align-items: center;
+            background: var(--paper); border: 1px solid var(--line);
+            border-left: 3px solid var(--line); border-radius: 4px;
+            padding: 1rem 1.25rem; transition: border-left-color .2s;
+        }
+        .mk-row:hover { border-left-color: var(--accent); }
+        .mk-row strong {
+            display: block; color: var(--ink); font-weight: 600;
+            font-size: 1rem; line-height: 1.35;
+        }
+        .mk-row span { display: block; color: var(--text); font-size: .93rem; line-height: 1.45; }
+        .mk-row small { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+        .mk-badge {
+            display: inline-block; margin-left: .5rem; vertical-align: middle;
+            font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+            color: #8a5a00; background: #fdf1d8; padding: .15rem .5rem; border-radius: 100px;
+        }
+        .mk-ask {
+            background: var(--accent); color: #fff; border: none;
+            padding: .7rem 1.15rem; border-radius: 3px; cursor: pointer;
+            font-family: inherit; font-size: .86rem; font-weight: 600;
             white-space: nowrap; transition: background .2s;
         }
-        .pulse-form button:hover { background: var(--accent-hi); }
-        .pulse-subscribe .note {
-            color: rgba(255,255,255,.45); font-size: .78rem;
-            margin-top: .9rem;
+        .mk-ask:hover { background: var(--accent-hi); }
+        .mk-more {
+            margin-top: 1.25rem; background: var(--paper); color: var(--ink);
+            border: 1px solid var(--line); padding: .8rem 1.5rem; border-radius: 3px;
+            font-family: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
         }
+        .mk-more:hover { border-color: var(--accent); color: var(--accent); }
+        .mk-empty { color: var(--muted); padding: 1.5rem 0; }
+        .mk-modal {
+            display: none; position: fixed; inset: 0; z-index: 200;
+            background: rgba(10,22,40,.55); padding: 1.25rem;
+            overflow-y: auto; align-items: flex-start; justify-content: center;
+        }
+        .mk-modal.on { display: flex; }
+        .mk-modal .form { width: 100%; max-width: 640px; margin: 5vh 0; position: relative; }
+        .mk-modal .form h3 { margin-bottom: .75rem; padding-right: 2rem; }
+        .mk-chosen {
+            background: var(--paper-alt); border-left: 3px solid var(--accent);
+            padding: .85rem 1rem; border-radius: 3px; margin-bottom: 1.5rem;
+            font-size: .93rem; color: var(--ink); line-height: 1.5;
+        }
+        .mk-close {
+            position: absolute; top: 1rem; right: 1rem;
+            background: none; border: none; cursor: pointer;
+            font-size: 1.6rem; line-height: 1; color: var(--muted); padding: .25rem .5rem;
+        }
+        .mk-close:hover { color: var(--ink); }
+        .mk-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+        .mk-status { margin-top: 1rem; font-size: .93rem; line-height: 1.55; }
+        .mk-status.bad { color: #a3341f; }
+        .mk-status.good { color: var(--accent); font-weight: 600; }
 
         /* ---------- Circulars ---------- */
         .circ-grid {
@@ -680,7 +638,7 @@
         @media (max-width: 900px) {
             .about-grid, .circ-grid { grid-template-columns: 1fr; gap: 2.5rem; }
             .services-grid, .team-grid, .segments-grid { grid-template-columns: 1fr; }
-            .intel-grid { grid-template-columns: 1fr; }
+            .mk-row { grid-template-columns: 1fr 1fr; }
             .stats-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
             .stat { border-left: none; padding-left: 0; }
             .contact-grid { grid-template-columns: 1fr 1fr; }
@@ -711,6 +669,9 @@
             .contact-grid { grid-template-columns: 1fr; }
             .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
             .form { padding: 1.75rem; }
+            .mk-row { grid-template-columns: 1fr; gap: .6rem; }
+            .mk-map { height: 340px; }
+            .mk-ask { justify-self: start; }
         }
     </style>
 </head>
@@ -727,7 +688,7 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#segments">Segments</a></li>
-                <li><a href="#news">Market Pulse</a></li>
+                <li><a href="#market">Cargoes &amp; Vessels</a></li>
                 <li><a href="#circulation">Circulars</a></li>
                 <li><a href="#team">Team</a></li>
                 <li><a href="#inquiry" class="nav-cta">Submit Enquiry</a></li>
@@ -746,8 +707,8 @@
                     Submit Enquiry
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
                 </a>
-                <a href="#news" class="btn btn-ghost">
-                    See Market Pulse
+                <a href="#market" class="btn btn-ghost">
+                    See cargoes &amp; vessels
                 </a>
             </div>
         </div>
@@ -950,65 +911,49 @@
         </div>
     </section>
 
-    <!-- Intelligence (latest 3) -->
-    <section id="intelligence">
+    <!-- Cargoes and open vessels -->
+    <section id="market">
         <div class="section-inner">
-            <span class="eyebrow">Intelligence</span>
-            <h2 class="section-title">Structural analysis from the desk.</h2>
-            <p class="section-desc">Deeper briefs on shifts in dry bulk, tanker and container markets — for owners, brokers and operators who need more than headlines.</p>
-            <div class="intel-grid">
-                <a class="intel-card" href="intelligence/2026-06-13-maritime-cyber-risk-paradox.html">
-                    <div class="intel-date">13 June 2026</div>
-                    <h3>Maritime Cyber Risk: The DNV False Sense of Security Paradox</h3>
-                    <p>83 percent confidence, four operational gaps, and what charter approval committees should be asking.</p>
-                    <span class="intel-link">Read brief →</span>
-                </a>
-                <a class="intel-card" href="intelligence/2026-06-12-iran-war-quadruple-chokepoint.html">
-                    <div class="intel-date">12 June 2026</div>
-                    <h3>Iran War 2026: Five Greek CEOs on Hormuz as Structural Rate Driver</h3>
-                    <p>Frangou, Michalopoulos, Pittas, Hadjipateras, Kanellos — quadruple-chokepoint pricing on tanker and dry bulk flows.</p>
-                    <span class="intel-link">Read brief →</span>
-                </a>
-                <a class="intel-card" href="intelligence/2026-05-25-frontline-vlcc-fleet-renewal.html">
-                    <div class="intel-date">25 May 2026</div>
-                    <h3>VLCC Asset Bifurcation: Frontline's $2.05B Fleet Renewal</h3>
-                    <p>Eight 2015-2016 VLCCs sold for $831.5M, nine scrubber-fitted newbuilds bought — structural repricing of tanker tonnage.</p>
-                    <span class="intel-link">Read brief →</span>
-                </a>
-            </div>
-            <div style="margin-top: 2.5rem;">
-                <a href="intelligence/" class="btn btn-primary">
-                    See all intelligence briefs
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
+            <span class="eyebrow">Cargoes &amp; Vessels</span>
+            <h2 class="section-title">What we can work for you today.</h2>
+            <p class="section-desc">Cargo orders and open vessels circulated in the market over the last four days. Choose a position and send a request — our desk comes back with the details.</p>
 
-    <!-- Market Pulse -->
-    <section class="section-alt" id="news">
-        <div class="section-inner">
-            <span class="eyebrow">Market Pulse</span>
-            <h2 class="section-title">Daily flow from our desk.</h2>
-            <p class="section-desc">Cargoes, tonnage and market chatter from across the dry bulk world — curated and translated for our network.</p>
-            <div id="news-feed" class="news-grid">
-                <p style="color: var(--muted);">Loading latest news...</p>
+            <div class="mk-map" id="mk-map"><div class="mk-map-note">Select a port to see what is there</div></div>
+
+            <div class="mk-bar">
+                <div class="inquiry-tabs">
+                    <button type="button" class="inquiry-tab active" id="mk-tab-cargo">Cargoes</button>
+                    <button type="button" class="inquiry-tab" id="mk-tab-vessel">Open vessels</button>
+                </div>
+                <input type="search" class="mk-search" id="mk-search" placeholder="Search by port, area, cargo or vessel type" aria-label="Search cargoes and vessels">
+                <button type="button" class="mk-port" id="mk-port" aria-label="Clear port filter"></button>
             </div>
-            <div class="pulse-subscribe">
-                <div class="lbl">Market Pulse Digest</div>
-                <h3>Get Market Pulse in your inbox</h3>
-                <p>Curated dry bulk signals delivered straight from our chartering desk.</p>
-                <form class="pulse-form" action="https://formsubmit.co/broker@capt-tymur.com" method="POST">
-                    <input type="hidden" name="_subject" value="New Market Pulse Subscription">
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_next" value="https://www.montlinechartering.com/#news">
-                    <input type="hidden" name="source" value="Market Pulse">
-                    <input type="email" name="email" placeholder="your@company.com" aria-label="Email address" required>
-                    <input type="text" name="company" placeholder="Company (optional)" aria-label="Company name">
-                    <button type="submit">Subscribe →</button>
-                </form>
-                <p class="note">No spam. Unsubscribe anytime. Sent only when there is something worth your attention.</p>
-            </div>
+            <div class="mk-count" id="mk-count">Loading cargoes and vessels…</div>
+            <div class="mk-list" id="mk-list"></div>
+            <button type="button" class="mk-more" id="mk-more" hidden>Show more</button>
+        </div>
+
+        <div class="mk-modal" id="mk-modal" role="dialog" aria-modal="true" aria-labelledby="mk-modal-title">
+            <form class="form" id="mk-form" novalidate>
+                <button type="button" class="mk-close" id="mk-close" aria-label="Close">&times;</button>
+                <h3 id="mk-modal-title">Request from Montline</h3>
+                <div class="mk-chosen" id="mk-chosen"></div>
+                <div class="form-row">
+                    <div class="form-group"><label for="mk-name">Your name *</label><input type="text" id="mk-name" name="name" required maxlength="120" autocomplete="name"></div>
+                    <div class="form-group"><label for="mk-company">Company</label><input type="text" id="mk-company" name="company" maxlength="160" autocomplete="organization"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="mk-email">Email *</label><input type="email" id="mk-email" name="email" required maxlength="254" autocomplete="email" placeholder="chartering@company.com"></div>
+                    <div class="form-group"><label for="mk-phone">Phone / WhatsApp</label><input type="tel" id="mk-phone" name="phone" maxlength="60" autocomplete="tel" placeholder="+country code number"></div>
+                </div>
+                <div class="form-row single">
+                    <div class="form-group full"><label for="mk-message">Message</label><textarea id="mk-message" name="message" maxlength="2000" placeholder="Your cargo or vessel, dates, anything our desk should know"></textarea></div>
+                </div>
+                <div class="mk-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                <button type="submit" class="form-submit" id="mk-send">Send request</button>
+                <p class="mk-status" id="mk-status" role="status"></p>
+                <p class="form-note">Your request goes straight to the Montline desk. We typically respond within 2-4 hours.</p>
+            </form>
         </div>
     </section>
 
@@ -1223,16 +1168,16 @@
                     </ul>
                 </div>
                 <div class="footer-col">
-                    <h4>Intelligence</h4>
+                    <h4>Market</h4>
                     <ul>
-                        <li><a href="#news">Market Pulse</a></li>
+                        <li><a href="#market">Cargoes &amp; Vessels</a></li>
                         <li><a href="#circulation">Circulars</a></li>
                         <li><a href="https://intelligence.capt-tymur.com/" target="_blank" rel="noopener">Captain Tymur Intelligence</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <div>&copy; <span id="year"></span> Montline Chartering. All rights reserved.<br>Montline Chartering is a trading name of SKIPI LTD, a company registered in England and Wales, company no. 17433479. Registered office: Office 20748, 182-184 High Street North, East Ham, London E6 2JA, United Kingdom.</div>
+                <div>&copy; <span id="year"></span> Montline Chartering. All rights reserved. Montline Chartering is a Skipi brand.<br>Montline Chartering is a trading name of SKIPI LTD, a company registered in England and Wales, company no. 17433479. Registered office: Office 20748, 182-184 High Street North, East Ham, London E6 2JA, United Kingdom.</div>
                 <div><a href="mailto:info@montlinechartering.com">info@montlinechartering.com</a></div>
             </div>
         </div>
@@ -1240,6 +1185,9 @@
 
     <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('.nav-menu a').forEach(function(a) {
+        a.addEventListener('click', function() { document.querySelector('.nav-menu').classList.remove('active'); });
+    });
 
     var INQUIRY_EMAIL = 'broker@capt-tymur.com';
 
@@ -1294,50 +1242,255 @@
         return false;
     }
 
+    /* Cargoes and open vessels: list, map and request to the desk */
     (function() {
-        var feed = document.getElementById('news-feed');
-        if (!feed) return;
-        function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-        fetch('news.json')
-            .then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); })
-            .then(function(data) {
-                if (!data.posts || data.posts.length === 0) {
-                    feed.innerHTML = '<p style="color:var(--muted)">No news available at the moment.</p>';
-                    return;
-                }
-                var html = '';
-                data.posts.forEach(function(post, i) {
-                    var d = new Date(post.date);
-                    var dateStr = d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})
-                        + ' \u2022 ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
-                    var textEn = esc(post.text_en || post.text || '');
-                    var textRu = esc(post.text_ru || '');
-                    var tags = '';
-                    if (post.tags && post.tags.length) {
-                        tags = '<div class="news-tags">';
-                        post.tags.forEach(function(t) { tags += '<span class="news-tag">' + esc(t) + '</span>'; });
-                        tags += '</div>';
-                    }
-                    var ruBlock = '';
-                    if (textRu && textRu !== textEn) {
-                        ruBlock = '<button class="news-toggle" onclick="var el=document.getElementById(\'ru-'+i+'\');el.classList.toggle(\'show\');this.classList.toggle(\'open\')">'
-                            + '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>'
-                            + '\u0427\u0438\u0442\u0430\u0442\u044c \u043e\u0440\u0438\u0433\u0438\u043d\u0430\u043b (RU)</button>'
-                            + '<div class="news-original" id="ru-'+i+'">' + textRu + '</div>';
-                    }
-                    html += '<div class="news-card">'
-                        + '<div class="news-date">' + dateStr + '</div>'
-                        + '<div class="news-text">' + textEn + '</div>'
-                        + tags
-                        + ruBlock
-                        + '<a class="news-link" href="' + post.url + '" target="_blank" rel="noopener">Source &rarr;</a>'
-                        + '</div>';
-                });
-                feed.innerHTML = html;
-            })
-            .catch(function() {
-                feed.innerHTML = '<p style="color:var(--muted)">Unable to load news feed.</p>';
+        var API = 'https://account.skipi.app/site/montline';
+        var section = document.getElementById('market');
+        if (!section) return;
+        var AREAS = {blacksea:'Black Sea', azov:'Sea of Azov', marmara:'Sea of Marmara', emed:'East Mediterranean',
+            cmed:'Central Mediterranean', wmed:'West Mediterranean', adriatic:'Adriatic', redsea:'Red Sea', pg:'Persian Gulf',
+            arabian:'Arabian Sea / West India', bengal:'Bay of Bengal / East India', seasia:'South East Asia', feast:'Far East',
+            aus:'Australia / New Zealand', iberia:'Iberia / Biscay', nwe:'North West Europe', uk:'UK / Ireland', baltic:'Baltic',
+            wafr:'West Africa', safr:'South Africa', eafr:'East Africa', usec:'US East Coast', usg:'US Gulf', carib:'Caribbean',
+            ecsa:'East Coast South America', wcsa:'West Coast South America', wcna:'West Coast North America', caspian:'Caspian'};
+        var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var PAGE = 20;
+        var state = { tab: 'cargo', q: '', port: '', shown: PAGE, rows: { cargo: [], vessel: [] }, coords: {}, chosen: null };
+        var $ = function(id) { return document.getElementById(id); };
+
+        function el(tag, text, cls) {
+            var node = document.createElement(tag);
+            if (text) node.textContent = text;
+            if (cls) node.className = cls;
+            return node;
+        }
+        function num(v) {
+            var n = Number(String(v || '').replace(/[, ]/g, ''));
+            return (v && isFinite(n)) ? n.toLocaleString('en-US') : String(v || '').trim();
+        }
+        function day(s) {
+            var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || '');
+            return m ? { y: +m[1], m: +m[2], d: +m[3] } : null;
+        }
+        function date(a, year) { return a.d + ' ' + MONTHS[a.m - 1] + (year ? ' ' + a.y : ''); }
+        function span(from, to) {
+            var a = day(from), b = day(to), now = new Date().getFullYear();
+            if (a && b) {
+                if (a.y === b.y && a.m === b.m) return a.d === b.d ? date(a, a.y !== now) : a.d + '–' + date(b, b.y !== now);
+                return date(a, a.y !== b.y && a.y !== now) + ' – ' + date(b, b.y !== now || a.y !== b.y);
+            }
+            if (a) return 'from ' + date(a, a.y !== now);
+            if (b) return 'by ' + date(b, b.y !== now);
+            return '';
+        }
+        function age(listed) {
+            var t = Date.parse((listed || '') + ':00Z');
+            if (!isFinite(t)) return '';
+            var h = Math.max(0, Math.round((Date.now() - t) / 3600000));
+            if (h < 1) return 'listed within the hour';
+            return 'listed ' + (h < 24 ? h + ' h' : Math.round(h / 24) + ' d') + ' ago';
+        }
+        function place(port, port2, area) {
+            var name = [port, port2].map(function(p) { return String(p || '').trim(); }).filter(Boolean).join(', ');
+            return name || AREAS[area] || '';
+        }
+        function key(port) { return String(port || '').trim().toLowerCase(); }
+
+        /* one record -> what the row and the request show */
+        function shape(kind, x) {
+            var r = { kind: kind, id: x.id, listed: x.listed_at || '', age: age(x.listed_at) };
+            if (kind === 'cargo') {
+                var low = num(x.qty_min), high = num(x.qty_max);
+                var qty = low && high && low !== high ? low + '–' + high : (low || (high ? 'up to ' + high : ''));
+                var from = place(x.load_port, x.load_port2, x.load_area), to = place(x.discharge_port, x.discharge_port2, x.discharge_area);
+                r.title = x.cargo_name || 'Cargo';
+                r.detail = qty ? (qty + ' ' + (x.unit || '')).trim() : '';
+                r.where = [from, to].filter(Boolean).join(' → ');
+                r.when = span(x.laycan_from, x.laycan_to);
+                r.whenLabel = r.when ? 'Laycan ' + r.when : 'Laycan on request';
+                r.port = key(x.load_port);
+                r.text = [x.cargo_name, from, to, AREAS[x.load_area], AREAS[x.discharge_area]].join(' ').toLowerCase();
+            } else {
+                var dwt = num(x.dwt);
+                r.title = x.ship_type ? x.ship_type.charAt(0).toUpperCase() + x.ship_type.slice(1) : 'Vessel';
+                r.detail = [dwt ? dwt + ' dwt' : '', x.built ? 'built ' + x.built : '', x.gear].filter(Boolean).join(' · ');
+                var open = place(x.open_place, '', x.open_area);
+                r.where = open ? 'Open ' + open : 'Open position on request';
+                r.when = span(x.open_from, x.open_to);
+                r.whenLabel = r.when || 'Dates on request';
+                r.subs = x.status === 'on_subs';
+                r.port = key(x.open_place);
+                r.text = [x.ship_type, x.gear, open, AREAS[x.open_area], dwt ? x.dwt + ' dwt' : ''].join(' ').toLowerCase();
+            }
+            r.summary = [r.title, r.detail, r.where, r.whenLabel].filter(Boolean).join(' · ');
+            return r;
+        }
+
+        function visible() {
+            var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+            return state.rows[state.tab].filter(function(r) {
+                if (state.port && r.port !== state.port) return false;
+                return words.every(function(w) { return r.text.indexOf(w) !== -1; });
             });
+        }
+
+        function row(r) {
+            var node = el('div', '', 'mk-row');
+            var what = el('div'), where = el('div'), when = el('div');
+            var title = el('strong', r.title);
+            if (r.subs) title.appendChild(el('em', 'On subjects', 'mk-badge'));
+            what.appendChild(title);
+            if (r.detail) what.appendChild(el('span', r.detail));
+            where.appendChild(el('span', r.where || 'Ports on request'));
+            when.appendChild(el('span', r.whenLabel));
+            if (r.age) when.appendChild(el('small', r.age));
+            var ask = el('button', 'Request from Montline', 'mk-ask');
+            ask.type = 'button';
+            ask.addEventListener('click', function() { openForm(r); });
+            node.appendChild(what); node.appendChild(where); node.appendChild(when); node.appendChild(ask);
+            return node;
+        }
+
+        function render() {
+            var list = $('mk-list'), all = visible(), rows = state.rows;
+            list.textContent = '';
+            all.slice(0, state.shown).forEach(function(r) { list.appendChild(row(r)); });
+            if (!all.length) list.appendChild(el('p', 'Nothing matches right now. Send us an enquiry and we will look for you.', 'mk-empty'));
+            $('mk-more').hidden = all.length <= state.shown;
+            $('mk-tab-cargo').className = 'inquiry-tab' + (state.tab === 'cargo' ? ' active' : '');
+            $('mk-tab-vessel').className = 'inquiry-tab' + (state.tab === 'vessel' ? ' active' : '');
+            $('mk-tab-cargo').textContent = 'Cargoes (' + rows.cargo.length + ')';
+            $('mk-tab-vessel').textContent = 'Open vessels (' + rows.vessel.length + ')';
+            var chip = $('mk-port');
+            chip.className = 'mk-port' + (state.port ? ' on' : '');
+            chip.textContent = state.port ? (state.portName || state.port) + '  ×' : '';
+            var noun = state.tab === 'cargo' ? (all.length === 1 ? 'cargo' : 'cargoes') : (all.length === 1 ? 'open vessel' : 'open vessels');
+            $('mk-count').textContent = all.length + ' ' + noun + (state.port || state.q ? ' match' + (all.length === 1 ? 'es' : '') : ' on the market now');
+        }
+
+        function show(tab) { state.tab = tab; state.shown = PAGE; render(); }
+        $('mk-tab-cargo').addEventListener('click', function() { show('cargo'); });
+        $('mk-tab-vessel').addEventListener('click', function() { show('vessel'); });
+        $('mk-search').addEventListener('input', function() { state.q = this.value; state.shown = PAGE; render(); });
+        $('mk-port').addEventListener('click', function() { state.port = ''; state.shown = PAGE; render(); });
+        $('mk-more').addEventListener('click', function() { state.shown += PAGE; render(); });
+
+        /* ---- request form ---- */
+        var modal = $('mk-modal'), form = $('mk-form'), status = $('mk-status');
+        function say(text, cls) { status.textContent = text; status.className = 'mk-status' + (cls ? ' ' + cls : ''); }
+        function openForm(r) {
+            state.chosen = r;
+            $('mk-chosen').textContent = r.summary;
+            say('');
+            $('mk-send').disabled = false;
+            $('mk-send').hidden = false;
+            modal.className = 'mk-modal on';
+            $('mk-name').focus();
+        }
+        function closeForm() { modal.className = 'mk-modal'; state.chosen = null; }
+        $('mk-close').addEventListener('click', closeForm);
+        modal.addEventListener('click', function(e) { if (e.target === modal) closeForm(); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && state.chosen) closeForm(); });
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!state.chosen) return;
+            var name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
+            if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+                say('Please give your name and an email address we can reply to.', 'bad');
+                return;
+            }
+            var body = new URLSearchParams();
+            body.set('kind', state.chosen.kind);
+            body.set('id', state.chosen.id);
+            ['name', 'company', 'email', 'phone', 'message', 'website'].forEach(function(f) { body.set(f, form.elements[f].value); });
+            $('mk-send').disabled = true;
+            say('Sending…');
+            fetch(API + '/request', { method: 'POST', body: body })
+                .then(function(r) { return r.status; }, function() { return 0; })
+                .then(function(code) {
+                    if (code === 200) {
+                        say('Thank you. Your request is with our desk — we will reply to ' + email + '.', 'good');
+                        $('mk-send').hidden = true;
+                        form.elements.message.value = '';
+                        return;
+                    }
+                    $('mk-send').disabled = false;
+                    if (code === 410) say('This position has just left the market. Please choose another one.', 'bad');
+                    else if (code === 400) say('Please check your name and email address.', 'bad');
+                    else say('We could not send your request. Please write to info@montlinechartering.com.', 'bad');
+                });
+        });
+
+        /* ---- map: land outline and one mark per port ---- */
+        function asset(tag, attrs) {
+            return new Promise(function(done, fail) {
+                var node = document.createElement(tag);
+                Object.keys(attrs).forEach(function(k) { node[k] = attrs[k]; });
+                node.onload = done; node.onerror = fail;
+                document.head.appendChild(node);
+            });
+        }
+        function drawMap() {
+            var ports = {};
+            ['cargo', 'vessel'].forEach(function(kind) {
+                state.rows[kind].forEach(function(r) {
+                    var at = state.coords[r.port];
+                    if (!at) return;
+                    var p = ports[r.port] || (ports[r.port] = { at: at, cargo: 0, vessel: 0, name: '' });
+                    p[kind] += 1;
+                });
+            });
+            var names = {};
+            (state.raw.cargoes || []).forEach(function(x) { names[key(x.load_port)] = String(x.load_port).trim(); });
+            (state.raw.positions || []).forEach(function(x) { names[key(x.open_place)] = String(x.open_place).trim(); });
+            Promise.all([asset('link', { rel: 'stylesheet', href: 'vendor/leaflet/leaflet.css' }),
+                         asset('script', { src: 'vendor/leaflet/leaflet.js' })]).then(function() {
+                var L = window.L;
+                var map = L.map('mk-map', { scrollWheelZoom: false, attributionControl: false,
+                    minZoom: 2, maxZoom: 8, maxBounds: [[-75, -200], [85, 200]], zoomSnap: .5 }).setView([40, 24], 4);
+                fetch('vendor/leaflet/world.geojson').then(function(r) { return r.json(); }).then(function(world) {
+                    L.geoJSON(world, { interactive: false, renderer: L.canvas(),
+                        style: { color: '#b4c2cf', weight: .6, fillColor: '#fbfbf8', fillOpacity: 1 } }).addTo(map).bringToBack();
+                }).catch(function() {});
+                Object.keys(ports).forEach(function(k) {
+                    var p = ports[k], n = p.cargo + p.vessel;
+                    var label = (names[k] || k) + ' — ' + [p.cargo ? p.cargo + (p.cargo === 1 ? ' cargo' : ' cargoes') : '',
+                        p.vessel ? p.vessel + (p.vessel === 1 ? ' vessel' : ' vessels') : ''].filter(Boolean).join(', ');
+                    L.circleMarker(p.at, { radius: 5 + Math.min(11, Math.sqrt(n) * 2), color: '#ffffff', weight: 1.5,
+                        fillColor: '#0b5c75', fillOpacity: .85 })
+                        .bindTooltip(label, { direction: 'top' })
+                        .on('click', function() {
+                            state.port = k; state.portName = names[k] || k; state.shown = PAGE;
+                            if (!state.rows[state.tab].some(function(r) { return r.port === k; })) state.tab = state.tab === 'cargo' ? 'vessel' : 'cargo';
+                            render();
+                            $('mk-count').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }).addTo(map);
+                });
+            }).catch(function() { $('mk-map').style.display = 'none'; });
+        }
+
+        function load() {
+            fetch(API + '/market.json').then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function(data) {
+                var newest = function(a, b) { return a.listed < b.listed ? 1 : (a.listed > b.listed ? -1 : 0); };
+                state.raw = data;
+                state.coords = data.coords || {};
+                state.rows.cargo = (data.cargoes || []).map(function(x) { return shape('cargo', x); }).sort(newest);
+                state.rows.vessel = (data.positions || []).map(function(x) { return shape('vessel', x); }).sort(newest);
+                render();
+                drawMap();
+            }).catch(function() {
+                $('mk-map').style.display = 'none';
+                $('mk-count').textContent = 'The live list is not available right now. Send us an enquiry — we typically respond within 2-4 hours.';
+            });
+        }
+        if ('IntersectionObserver' in window) {
+            var watch = new IntersectionObserver(function(seen) {
+                if (seen.some(function(s) { return s.isIntersecting; })) { watch.disconnect(); load(); }
+            }, { rootMargin: '800px' });
+            watch.observe(section);
+        } else {
+            load();
+        }
     })();
     </script>
 </body>
