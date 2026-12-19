@@ -45,7 +45,7 @@
     }
     </script>
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9875;</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230a1628'/><path fill='%23fff' d='M24 71V29h12l14 25 14-25h12v42H65V47L53 68h-6L35 47v24z'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -94,6 +94,8 @@
             padding: 1rem 2rem; height: 70px;
         }
         .nav-logo img { height: 34px; }
+        .nav-logo { display: inline-flex; align-items: center; gap: .7rem; color: var(--ink); font-weight: 700; font-size: 1.02rem; letter-spacing: -.01em; }
+        .nav-logo:hover { color: var(--ink); }
         .nav-menu { list-style: none; display: flex; gap: 2.25rem; }
         .nav-menu a {
             color: var(--ink); font-size: .88rem; font-weight: 500;
@@ -393,8 +395,28 @@
         }
 
         /* ---------- Market: cargoes and open vessels ---------- */
+        .mk-stage {
+            display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+            gap: 1.25rem; align-items: stretch; margin-bottom: 1.5rem;
+        }
+        .mk-place {
+            background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+            padding: 1.25rem 1.25rem 1rem; min-width: 0;
+        }
+        .mk-place h3 { font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: .75rem; }
+        .mk-place .inquiry-tabs { margin-bottom: 1rem; }
+        .mk-place .inquiry-tab { padding: .5rem .95rem; font-size: .85rem; }
+        .mk-place .form-row { gap: .7rem; margin-bottom: .7rem; }
+        .mk-place .form-group label { font-size: .76rem; margin-bottom: 0; display: flex; flex-direction: column; gap: .25rem; }
+        .mk-place .form-group input, .mk-place .form-group select, .mk-place .form-group textarea {
+            padding: .5rem .65rem; font-size: .9rem; width: 100%;
+        }
+        .mk-place .form-group textarea { min-height: 58px; }
+        .mk-place .form-submit { margin-top: .1rem; padding: .75rem 1.3rem; }
+        .mk-place .form-note { margin-top: .75rem; }
+        .mk-place .mk-status { margin-top: .6rem; }
         .mk-map {
-            height: 460px; margin-bottom: 1.5rem;
+            height: 100%; min-height: 460px;
             border: 1px solid var(--line); border-radius: 4px;
             background: #cfe1eb; position: relative; z-index: 0; overflow: hidden;
         }
@@ -404,17 +426,36 @@
             font-size: .78rem; color: var(--muted);
             background: rgba(255,255,255,.9); padding: .3rem .6rem; border-radius: 3px;
         }
-        .mk-legend {
-            position: absolute; right: 1rem; top: .8rem; z-index: 500;
-            display: flex; gap: .9rem; font-size: .78rem; color: var(--ink);
-            background: rgba(255,255,255,.92); padding: .35rem .7rem; border-radius: 3px;
+        .mk-top { padding-top: 7.25rem; }
+        .mk-top .section-desc { margin-bottom: 1.75rem; }
+        .mk-controls {
+            display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center;
+            margin-bottom: 1rem;
         }
-        .mk-legend span { display: inline-flex; align-items: center; gap: .35rem; }
-        .mk-legend i, .mk-dot {
+        .mk-kinds { display: flex; gap: .5rem; }
+        .mk-kind {
+            display: inline-flex; align-items: center; gap: .45rem;
+            font-family: inherit; font-size: .88rem; font-weight: 600; color: var(--muted);
+            background: var(--paper); border: 1px solid var(--line); border-radius: 100px;
+            padding: .55rem 1rem; cursor: pointer; transition: all .2s;
+        }
+        .mk-kind i { opacity: .35; }
+        .mk-kind.on { color: var(--ink); border-color: var(--ink); }
+        .mk-kind.on i { opacity: 1; }
+        .mk-kind i, .mk-dot {
             display: block; border-radius: 50%; border: 1.5px solid #fff;
             box-shadow: 0 0 0 1px rgba(10,22,40,.15);
         }
-        .mk-legend i { width: 11px; height: 11px; }
+        .mk-kind i { width: 12px; height: 12px; }
+        .mk-size { flex: 0 1 340px; min-width: 240px; }
+        .mk-size-label { font-size: .85rem; color: var(--muted); margin-bottom: .2rem; }
+        .mk-size-label strong { color: var(--ink); font-weight: 600; }
+        .mk-size-rails { display: flex; gap: 1rem; }
+        .mk-size-rails label {
+            flex: 1; display: flex; align-items: center; gap: .5rem;
+            font-size: .78rem; color: var(--muted);
+        }
+        .mk-size-rails input { flex: 1; min-width: 0; accent-color: var(--accent); }
         .mk-cargo { background: #0b5c75; }
         .mk-vessel { background: #d9822b; }
         .mk-pin { display: flex; align-items: center; justify-content: center; gap: 1px; background: none; border: none; }
@@ -630,6 +671,8 @@
             .about-grid, .circ-grid { grid-template-columns: 1fr; gap: 2.5rem; }
             .services-grid, .team-grid, .segments-grid { grid-template-columns: 1fr; }
             .mk-row { grid-template-columns: 1fr 1fr; }
+            .mk-stage { grid-template-columns: 1fr; }
+            .mk-map { height: 460px; }
             .stats-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
             .stat { border-left: none; padding-left: 0; }
             .contact-grid { grid-template-columns: 1fr 1fr; }
@@ -660,7 +703,10 @@
             .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
             .form { padding: 1.75rem; }
             .mk-row { grid-template-columns: 1fr; gap: .6rem; }
-            .mk-map { height: 340px; }
+            .mk-map { height: 340px; min-height: 340px; }
+            .mk-place .form-row { grid-template-columns: 1fr 1fr; }
+            .mk-top { padding-top: 5.75rem; }
+            .mk-size { flex: 1 1 100%; }
             .mk-ask { justify-self: start; }
         }
     </style>
@@ -670,14 +716,13 @@
     <!-- Navigation -->
     <nav class="site-nav">
         <div class="nav-inner">
-            <a href="#home" class="nav-logo"><img src="logo.png" alt="Montline Chartering"></a>
+            <a href="#" class="nav-logo" aria-label="Montline Chartering"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><rect width="100" height="100" rx="6" fill="#0a1628"/><path fill="#fff" d="M24 71V29h12l14 25 14-25h12v42H65V47L53 68h-6L35 47v24z"/></svg><span>Montline Chartering</span></a>
             <button class="menu-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-menu').classList.toggle('active')">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
             </button>
             <ul class="nav-menu">
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
-                <li><a href="#segments">Segments</a></li>
                 <li><a href="#market">Cargoes &amp; Vessels</a></li>
                 <li><a href="#circulation">Circulars</a></li>
                 <li><a href="#team">Team</a></li>
@@ -685,6 +730,130 @@
             </ul>
         </div>
     </nav>
+
+    <!-- Cargoes and open vessels -->
+    <section id="market" class="mk-top">
+        <div class="section-inner">
+            <span class="eyebrow">Cargoes &amp; Vessels</span>
+            <h2 class="section-title">What we can work for you today.</h2>
+            <p class="section-desc">Cargo orders and open vessels circulated in the market over the last four days. Choose a position and send a request — our desk comes back with the details.</p>
+
+            <div class="mk-controls">
+                <div class="mk-kinds" role="group" aria-label="Show on the map">
+                    <button type="button" class="mk-kind on" id="mk-kind-cargo" aria-pressed="true"><i class="mk-cargo"></i>Cargoes</button>
+                    <button type="button" class="mk-kind on" id="mk-kind-vessel" aria-pressed="true"><i class="mk-vessel"></i>Open vessels</button>
+                </div>
+                <div class="mk-size">
+                    <div class="mk-size-label">Size: <strong id="mk-size-text">any</strong></div>
+                    <div class="mk-size-rails">
+                        <label>from<input type="range" id="mk-size-lo" min="0" max="13" step="1" value="0" aria-label="Smallest size, tonnes"></label>
+                        <label>to<input type="range" id="mk-size-hi" min="0" max="13" step="1" value="13" aria-label="Largest size, tonnes"></label>
+                    </div>
+                </div>
+                <input type="search" class="mk-search" id="mk-search" placeholder="Port, area, cargo or vessel type" aria-label="Search cargoes and vessels">
+            </div>
+
+            <div class="mk-stage">
+                <div class="mk-map" id="mk-map"><div class="mk-map-note">Select a port to see what is there</div></div>
+                <div class="mk-place" id="inquiry">
+                    <h3>Place your position</h3>
+                    <div class="inquiry-tabs">
+                        <button type="button" class="inquiry-tab active" id="mk-place-tab-vessel">I have a Vessel</button>
+                        <button type="button" class="inquiry-tab" id="mk-place-tab-cargo">I have Cargo</button>
+                    </div>
+                    <form id="mk-place-vessel" data-kind="vessel">
+                        <div class="form-row"><div class="form-group"><label>Vessel name *<input type="text" name="vessel" required maxlength="80" placeholder="M/V ..."></label></div><div class="form-group"><label>Type<select name="type"><option value="">Select type</option><option>Bulk Carrier</option><option>General Cargo</option><option>Multi-purpose</option><option>Coaster / River-Sea</option><option>Tanker</option><option>Container</option><option>Other</option></select></label></div></div>
+                        <div class="form-row"><div class="form-group"><label>DWT *<input type="text" name="dwt" required maxlength="40" placeholder="e.g. 5,200"></label></div><div class="form-group"><label>Built<input type="text" name="built" maxlength="20" placeholder="e.g. 2012"></label></div></div>
+                        <div class="form-row"><div class="form-group"><label>Open area / port *<input type="text" name="open_area" required maxlength="120" placeholder="e.g. Constanta"></label></div><div class="form-group"><label>Open date<input type="text" name="open_date" maxlength="80" placeholder="e.g. 20-25 Dec"></label></div></div>
+                        <div class="form-row"><div class="form-group"><label>Contact person *<input type="text" name="contact" required maxlength="120" placeholder="Full name"></label></div><div class="form-group"><label>Email *<input type="email" name="email" required maxlength="254" placeholder="chartering@company.com"></label></div></div>
+                        <div class="form-row"><div class="form-group"><label>Company<input type="text" name="company" maxlength="160" placeholder="Company name"></label></div><div class="form-group"><label>Phone / WhatsApp<input type="tel" name="phone" maxlength="60" placeholder="+country code number"></label></div></div>
+                        <div class="form-row single"><div class="form-group full"><label>Details<textarea name="details" maxlength="2000" placeholder="Gear, holds, last cargo, restrictions"></textarea></label></div></div>
+                        <div class="mk-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                        <button type="submit" class="form-submit">Send vessel position</button>
+                        <p class="mk-status" role="status"></p>
+                    </form>
+                    <form id="mk-place-cargo" data-kind="cargo" hidden>
+                        <div class="form-row"><div class="form-group"><label>Cargo *<input type="text" name="cargo" required maxlength="120" placeholder="e.g. Wheat, Clinker"></label></div><div class="form-group"><label>Quantity *<input type="text" name="quantity" required maxlength="60" placeholder="e.g. 5,000 MT 10%"></label></div></div>
+                        <div class="form-row"><div class="form-group"><label>Loading port / area *<input type="text" name="load_port" required maxlength="120" placeholder="e.g. Reni"></label></div><div class="form-group"><label>Discharge port / area<input type="text" name="disch_port" maxlength="120" placeholder="e.g. Mersin"></label></div></div>
+                        <div class="form-row"><div class="form-group"><label>Laycan<input type="text" name="laycan" maxlength="80" placeholder="e.g. 5-10 Jan"></label></div><div class="form-group"><label>Freight idea<input type="text" name="freight_idea" maxlength="80" placeholder="e.g. USD 18 pmt"></label></div></div>
+                        <div class="form-row"><div class="form-group"><label>Contact person *<input type="text" name="contact" required maxlength="120" placeholder="Full name"></label></div><div class="form-group"><label>Email *<input type="email" name="email" required maxlength="254" placeholder="chartering@company.com"></label></div></div>
+                        <div class="form-row"><div class="form-group"><label>Company<input type="text" name="company" maxlength="160" placeholder="Company name"></label></div><div class="form-group"><label>Phone / WhatsApp<input type="tel" name="phone" maxlength="60" placeholder="+country code number"></label></div></div>
+                        <div class="form-row single"><div class="form-group full"><label>Details<textarea name="details" maxlength="2000" placeholder="Stowage factor, load and discharge rates, terms"></textarea></label></div></div>
+                        <div class="mk-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                        <button type="submit" class="form-submit">Send cargo enquiry</button>
+                        <p class="mk-status" role="status"></p>
+                    </form>
+                    <p class="form-note">Goes straight to the Montline desk. We typically respond within 2-4 hours.</p>
+                </div>
+            </div>
+
+            <div class="mk-bar">
+                <div class="inquiry-tabs">
+                    <button type="button" class="inquiry-tab active" id="mk-tab-cargo">Cargoes</button>
+                    <button type="button" class="inquiry-tab" id="mk-tab-vessel">Open vessels</button>
+                </div>
+                <button type="button" class="mk-port" id="mk-port" aria-label="Clear port filter"></button>
+            </div>
+            <div class="mk-count" id="mk-count">Loading cargoes and vessels…</div>
+            <div class="mk-list" id="mk-list"></div>
+            <button type="button" class="mk-more" id="mk-more" hidden>Show more</button>
+        </div>
+
+        <div class="mk-modal" id="mk-modal" role="dialog" aria-modal="true" aria-labelledby="mk-modal-title">
+            <form class="form" id="mk-form" novalidate>
+                <button type="button" class="mk-close" id="mk-close" aria-label="Close">&times;</button>
+                <h3 id="mk-modal-title">Request from Montline</h3>
+                <div class="mk-chosen" id="mk-chosen"></div>
+                <div class="form-row">
+                    <div class="form-group"><label for="mk-name">Your name *</label><input type="text" id="mk-name" name="name" required maxlength="120" autocomplete="name"></div>
+                    <div class="form-group"><label for="mk-company">Company</label><input type="text" id="mk-company" name="company" maxlength="160" autocomplete="organization"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label for="mk-email">Email *</label><input type="email" id="mk-email" name="email" required maxlength="254" autocomplete="email" placeholder="chartering@company.com"></div>
+                    <div class="form-group"><label for="mk-phone">Phone / WhatsApp</label><input type="tel" id="mk-phone" name="phone" maxlength="60" autocomplete="tel" placeholder="+country code number"></div>
+                </div>
+                <div class="form-row single">
+                    <div class="form-group full"><label for="mk-message">Message</label><textarea id="mk-message" name="message" maxlength="2000" placeholder="Your cargo or vessel, dates, anything our desk should know"></textarea></div>
+                </div>
+                <div class="mk-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                <button type="submit" class="form-submit" id="mk-send">Send request</button>
+                <p class="mk-status" id="mk-status" role="status"></p>
+                <p class="form-note">Your request goes straight to the Montline desk. We typically respond within 2-4 hours.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section-alt" id="services">
+        <div class="section-inner">
+            <span class="eyebrow">What We Do</span>
+            <h2 class="section-title">Commercial and post-fixture support.</h2>
+            <p class="section-desc">From cargo enquiry and vessel search to recap and voyage follow-up — handled end to end by people who have stood the bridge watch themselves.</p>
+            <div class="services-grid">
+                <div class="service">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+                    </div>
+                    <h3>Dry Bulk Freight Brokerage</h3>
+                    <p>Matching cargo stems with suitable coasters, river-sea vessels, Handysize and larger dry bulk tonnage across Black Sea, Mediterranean, Baltic, Continent and Caspian.</p>
+                </div>
+                <div class="service">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                    </div>
+                    <h3>Voyage &amp; Time Charter Negotiation</h3>
+                    <p>Handling the commercial track from freight indication and firm offer to recap — laycan windows, cargo terms, rate negotiations, charter party follow-up for voyage and time charter business.</p>
+                </div>
+                <div class="service">
+                    <div class="service-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+                    </div>
+                    <h3>Post-Fixture Coordination</h3>
+                    <p>Keeping owners, charterers, agents and documents aligned after fixture — NOR &amp; laytime monitoring, SoF review, freight invoicing support and demurrage/despatch follow-up.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Hero -->
     <section class="hero" id="home">
@@ -733,219 +902,6 @@
             <div class="stat"><div class="num">24/7</div><div class="lbl">Availability</div></div>
         </div>
     </div>
-
-    <!-- Services -->
-    <section class="section-alt" id="services">
-        <div class="section-inner">
-            <span class="eyebrow">What We Do</span>
-            <h2 class="section-title">Commercial and post-fixture support.</h2>
-            <p class="section-desc">From cargo enquiry and vessel search to recap and voyage follow-up — handled end to end by people who have stood the bridge watch themselves.</p>
-            <div class="services-grid">
-                <div class="service">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
-                    </div>
-                    <h3>Dry Bulk Freight Brokerage</h3>
-                    <p>Matching cargo stems with suitable coasters, river-sea vessels, Handysize and larger dry bulk tonnage across Black Sea, Mediterranean, Baltic, Continent and Caspian.</p>
-                </div>
-                <div class="service">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
-                    </div>
-                    <h3>Voyage &amp; Time Charter Negotiation</h3>
-                    <p>Handling the commercial track from freight indication and firm offer to recap — laycan windows, cargo terms, rate negotiations, charter party follow-up for voyage and time charter business.</p>
-                </div>
-                <div class="service">
-                    <div class="service-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
-                    </div>
-                    <h3>Post-Fixture Coordination</h3>
-                    <p>Keeping owners, charterers, agents and documents aligned after fixture — NOR &amp; laytime monitoring, SoF review, freight invoicing support and demurrage/despatch follow-up.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Segments + Trading Area -->
-    <section id="segments">
-        <div class="section-inner">
-            <span class="eyebrow">Specialisation</span>
-            <h2 class="section-title">Market segments and trading area.</h2>
-            <p class="section-desc">Covering the full spectrum of dry bulk tonnage — from river-sea coasters to ocean-going Handysize vessels — with focused regional coverage.</p>
-            <div class="segments-grid">
-                <div class="segment">
-                    <div class="segment-badge">Up to ~10,000 DWT</div>
-                    <h3>Coasters &amp; River-Sea</h3>
-                    <p>Small-to-medium tonnage for regional trades, river-sea navigation and short-sea shipping across inland waterways and coastal routes.</p>
-                    <ul>
-                        <li>Single-deck general cargo vessels</li>
-                        <li>River-sea class tonnage</li>
-                        <li>Short-sea and coastal trades</li>
-                        <li>Grains, steel, fertilizers, project cargo</li>
-                    </ul>
-                </div>
-                <div class="segment">
-                    <div class="segment-badge">20,000+ DWT</div>
-                    <h3>Handysize &amp; Above</h3>
-                    <p>Ocean-going dry bulk tonnage for intercontinental trades, deep-sea grain flows and larger parcel shipments.</p>
-                    <ul>
-                        <li>Handysize &amp; Supramax bulkers</li>
-                        <li>Deep-sea and intercontinental routes</li>
-                        <li>Bulk grains, coal, minerals</li>
-                        <li>Large parcel and full-cargo lots</li>
-                    </ul>
-                </div>
-            </div>
-            <div style="margin-top: 3rem;">
-                <span class="eyebrow" style="margin-bottom: 1rem;">Trading Area</span>
-                <div class="area-tags">
-                    <span class="area-tag"><span class="dot"></span> Black Sea</span>
-                    <span class="area-tag"><span class="dot"></span> Sea of Azov</span>
-                    <span class="area-tag"><span class="dot"></span> Mediterranean</span>
-                    <span class="area-tag"><span class="dot"></span> Continent</span>
-                    <span class="area-tag"><span class="dot"></span> Baltic Sea</span>
-                    <span class="area-tag"><span class="dot"></span> Caspian Sea</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Inquiry -->
-    <section class="section-alt" id="inquiry">
-        <div class="section-inner">
-            <span class="eyebrow">Submit Enquiry</span>
-            <h2 class="section-title">Chartering enquiry.</h2>
-            <p class="section-desc">Looking for tonnage or have a vessel open? Submit your enquiry below — we typically respond within 2-4 hours.</p>
-
-            <div class="inquiry-tabs">
-                <button class="inquiry-tab active" onclick="switchTab(event, 'owner')">I have a Vessel</button>
-                <button class="inquiry-tab" onclick="switchTab(event, 'cargo')">I have Cargo</button>
-            </div>
-
-            <!-- Shipowner Form -->
-            <div class="inquiry-panel active" id="panel-owner">
-                <form class="form" id="form-owner" onsubmit="return submitVessel(this)">
-                    <div class="form-row">
-                        <div class="form-group"><label>Company Name *</label><input type="text" name="Company" required placeholder="e.g. Oceanic Shipping Ltd"></div>
-                        <div class="form-group"><label>Contact Person *</label><input type="text" name="Contact" required placeholder="Full name"></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>Email *</label><input type="email" name="Email" required placeholder="chartering@company.com"></div>
-                        <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" name="Phone" placeholder="+country code number"></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>Vessel Name *</label><input type="text" name="Vessel" required placeholder="M/V ..."></div>
-                        <div class="form-group"><label>Vessel Type *</label>
-                            <select name="Type" required>
-                                <option value="" disabled selected>Select type</option>
-                                <option>Bulk Carrier</option>
-                                <option>General Cargo</option>
-                                <option>Multi-purpose</option>
-                                <option>Coaster / River-Sea</option>
-                                <option>Tanker</option>
-                                <option>Container</option>
-                                <option>Other</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>DWT *</label><input type="text" name="DWT" required placeholder="e.g. 35,000 MT"></div>
-                        <div class="form-group"><label>Built Year</label><input type="text" name="Built" placeholder="e.g. 2012"></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>Open Area / Port *</label><input type="text" name="OpenArea" required placeholder="e.g. Canakkale, Black Sea"></div>
-                        <div class="form-group"><label>Open Date *</label><input type="text" name="OpenDate" required placeholder="e.g. 25-30 March 2026"></div>
-                    </div>
-                    <div class="form-row single">
-                        <div class="form-group full"><label>Additional Details</label><textarea name="Details" placeholder="Last cargo, gear/gearless, holds, ice class, special features, trading restrictions..."></textarea></div>
-                    </div>
-                    <button type="submit" class="form-submit">Submit Vessel Position
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
-                    </button>
-                    <p class="form-note">Opens your email client with pre-filled enquiry. We typically respond within 2-4 hours.</p>
-                </form>
-            </div>
-
-            <!-- Cargo Form -->
-            <div class="inquiry-panel" id="panel-cargo">
-                <form class="form" id="form-cargo" onsubmit="return submitCargo(this)">
-                    <div class="form-row">
-                        <div class="form-group"><label>Company Name *</label><input type="text" name="Company" required placeholder="e.g. Global Commodities SA"></div>
-                        <div class="form-group"><label>Contact Person *</label><input type="text" name="Contact" required placeholder="Full name"></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>Email *</label><input type="email" name="Email" required placeholder="chartering@company.com"></div>
-                        <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" name="Phone" placeholder="+country code number"></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>Cargo Type *</label><input type="text" name="Cargo" required placeholder="e.g. Wheat, Clinker, HRC Coils"></div>
-                        <div class="form-group"><label>Quantity (MT) *</label><input type="text" name="Quantity" required placeholder="e.g. 25,000 MT +/- 10%"></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>Loading Port / Area *</label><input type="text" name="LoadPort" required placeholder="e.g. Novorossiysk, Russia"></div>
-                        <div class="form-group"><label>Discharge Port / Area *</label><input type="text" name="DischPort" required placeholder="e.g. Mersin, Turkey"></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group"><label>Laycan *</label><input type="text" name="Laycan" required placeholder="e.g. 01-10 April 2026"></div>
-                        <div class="form-group"><label>Freight Idea</label><input type="text" name="FreightIdea" placeholder="e.g. USD 18 PMT or USD 15,000/day"></div>
-                    </div>
-                    <div class="form-row single">
-                        <div class="form-group full"><label>Additional Details</label><textarea name="Details" placeholder="Stowage factor, loading/discharge rates, draft restrictions, special terms..."></textarea></div>
-                    </div>
-                    <button type="submit" class="form-submit">Submit Cargo Enquiry
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
-                    </button>
-                    <p class="form-note">Opens your email client with pre-filled enquiry. We typically respond within 2-4 hours.</p>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cargoes and open vessels -->
-    <section id="market">
-        <div class="section-inner">
-            <span class="eyebrow">Cargoes &amp; Vessels</span>
-            <h2 class="section-title">What we can work for you today.</h2>
-            <p class="section-desc">Cargo orders and open vessels circulated in the market over the last four days. Choose a position and send a request — our desk comes back with the details.</p>
-
-            <div class="mk-map" id="mk-map"><div class="mk-map-note">Select a port to see what is there</div><div class="mk-legend"><span><i class="mk-cargo"></i>Cargoes</span><span><i class="mk-vessel"></i>Open vessels</span></div></div>
-
-            <div class="mk-bar">
-                <div class="inquiry-tabs">
-                    <button type="button" class="inquiry-tab active" id="mk-tab-cargo">Cargoes</button>
-                    <button type="button" class="inquiry-tab" id="mk-tab-vessel">Open vessels</button>
-                </div>
-                <input type="search" class="mk-search" id="mk-search" placeholder="Search by port, area, cargo or vessel type" aria-label="Search cargoes and vessels">
-                <button type="button" class="mk-port" id="mk-port" aria-label="Clear port filter"></button>
-            </div>
-            <div class="mk-count" id="mk-count">Loading cargoes and vessels…</div>
-            <div class="mk-list" id="mk-list"></div>
-            <button type="button" class="mk-more" id="mk-more" hidden>Show more</button>
-        </div>
-
-        <div class="mk-modal" id="mk-modal" role="dialog" aria-modal="true" aria-labelledby="mk-modal-title">
-            <form class="form" id="mk-form" novalidate>
-                <button type="button" class="mk-close" id="mk-close" aria-label="Close">&times;</button>
-                <h3 id="mk-modal-title">Request from Montline</h3>
-                <div class="mk-chosen" id="mk-chosen"></div>
-                <div class="form-row">
-                    <div class="form-group"><label for="mk-name">Your name *</label><input type="text" id="mk-name" name="name" required maxlength="120" autocomplete="name"></div>
-                    <div class="form-group"><label for="mk-company">Company</label><input type="text" id="mk-company" name="company" maxlength="160" autocomplete="organization"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label for="mk-email">Email *</label><input type="email" id="mk-email" name="email" required maxlength="254" autocomplete="email" placeholder="chartering@company.com"></div>
-                    <div class="form-group"><label for="mk-phone">Phone / WhatsApp</label><input type="tel" id="mk-phone" name="phone" maxlength="60" autocomplete="tel" placeholder="+country code number"></div>
-                </div>
-                <div class="form-row single">
-                    <div class="form-group full"><label for="mk-message">Message</label><textarea id="mk-message" name="message" maxlength="2000" placeholder="Your cargo or vessel, dates, anything our desk should know"></textarea></div>
-                </div>
-                <div class="mk-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-                <button type="submit" class="form-submit" id="mk-send">Send request</button>
-                <p class="mk-status" id="mk-status" role="status"></p>
-                <p class="form-note">Your request goes straight to the Montline desk. We typically respond within 2-4 hours.</p>
-            </form>
-        </div>
-    </section>
 
     <!-- Circulars -->
     <section id="circulation">
@@ -1138,7 +1094,6 @@
                     <h4>Services</h4>
                     <ul>
                         <li><a href="#services">What We Do</a></li>
-                        <li><a href="#segments">Segments</a></li>
                         <li><a href="#inquiry">Submit Enquiry</a></li>
                     </ul>
                 </div>
@@ -1163,59 +1118,6 @@
         a.addEventListener('click', function() { document.querySelector('.nav-menu').classList.remove('active'); });
     });
 
-    var INQUIRY_EMAIL = 'broker@capt-tymur.com';
-
-    function switchTab(e, type) {
-        document.querySelectorAll('.inquiry-tab').forEach(function(t) { t.classList.remove('active'); });
-        document.querySelectorAll('.inquiry-panel').forEach(function(p) { p.classList.remove('active'); });
-        document.getElementById('panel-' + type).classList.add('active');
-        e.target.classList.add('active');
-    }
-
-    function val(form, name) { var el = form.elements[name]; return el ? el.value.trim() : ''; }
-
-    function submitVessel(form) {
-        var subj = 'Vessel Position: ' + val(form,'Vessel') + ' / ' + val(form,'DWT') + ' DWT';
-        var body = 'VESSEL POSITION ENQUIRY\n========================\n\n'
-            + 'Company: ' + val(form,'Company') + '\n'
-            + 'Contact: ' + val(form,'Contact') + '\n'
-            + 'Email: ' + val(form,'Email') + '\n'
-            + 'Phone: ' + val(form,'Phone') + '\n\n'
-            + 'Vessel: ' + val(form,'Vessel') + '\n'
-            + 'Type: ' + val(form,'Type') + '\n'
-            + 'DWT: ' + val(form,'DWT') + '\n'
-            + 'Built: ' + val(form,'Built') + '\n'
-            + 'Open Area: ' + val(form,'OpenArea') + '\n'
-            + 'Open Date: ' + val(form,'OpenDate') + '\n\n'
-            + 'Details:\n' + val(form,'Details') + '\n\n'
-            + '---\nSent from montlinechartering.com';
-        window.location.href = 'mailto:' + INQUIRY_EMAIL
-            + '?subject=' + encodeURIComponent(subj)
-            + '&body=' + encodeURIComponent(body);
-        return false;
-    }
-
-    function submitCargo(form) {
-        var subj = 'Cargo Enquiry: ' + val(form,'Cargo') + ' / ' + val(form,'Quantity') + ' / ' + val(form,'LoadPort');
-        var body = 'CARGO ENQUIRY\n========================\n\n'
-            + 'Company: ' + val(form,'Company') + '\n'
-            + 'Contact: ' + val(form,'Contact') + '\n'
-            + 'Email: ' + val(form,'Email') + '\n'
-            + 'Phone: ' + val(form,'Phone') + '\n\n'
-            + 'Cargo: ' + val(form,'Cargo') + '\n'
-            + 'Quantity: ' + val(form,'Quantity') + '\n'
-            + 'Load Port: ' + val(form,'LoadPort') + '\n'
-            + 'Disch Port: ' + val(form,'DischPort') + '\n'
-            + 'Laycan: ' + val(form,'Laycan') + '\n'
-            + 'Freight Idea: ' + val(form,'FreightIdea') + '\n\n'
-            + 'Details:\n' + val(form,'Details') + '\n\n'
-            + '---\nSent from montlinechartering.com';
-        window.location.href = 'mailto:' + INQUIRY_EMAIL
-            + '?subject=' + encodeURIComponent(subj)
-            + '&body=' + encodeURIComponent(body);
-        return false;
-    }
-
     /* Cargoes and open vessels: list, map and request to the desk */
     (function() {
         var API = 'https://account.skipi.app/site/montline';
@@ -1229,7 +1131,9 @@
             ecsa:'East Coast South America', wcsa:'West Coast South America', wcna:'West Coast North America', caspian:'Caspian'};
         var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
         var PAGE = 20;
-        var state = { tab: 'cargo', q: '', port: '', shown: PAGE, rows: { cargo: [], vessel: [] }, coords: {}, chosen: null };
+        var SIZES = [0, 1000, 2000, 3000, 5000, 7000, 10000, 15000, 20000, 30000, 40000, 60000, 80000, Infinity];
+        var state = { tab: 'cargo', q: '', port: '', shown: PAGE, rows: { cargo: [], vessel: [] }, coords: {}, chosen: null,
+            kinds: { cargo: true, vessel: true }, lo: 0, hi: SIZES.length - 1, names: {}, map: null, dots: null };
         var $ = function(id) { return document.getElementById(id); };
 
         function el(tag, text, cls) {
@@ -1273,6 +1177,7 @@
         /* one record -> what the row and the request show */
         function shape(kind, x) {
             var r = { kind: kind, id: x.id, listed: x.listed_at || '', age: age(x.listed_at) };
+            r.size = Number(String((kind === 'cargo' ? (x.qty_max || x.qty_min) : x.dwt) || '').replace(/[, ]/g, '')) || 0;
             if (kind === 'cargo') {
                 var low = num(x.qty_min), high = num(x.qty_max);
                 var qty = low && high && low !== high ? low + '–' + high : (low || (high ? 'up to ' + high : ''));
@@ -1300,12 +1205,22 @@
             return r;
         }
 
-        function visible() {
+        /* search words and the size range apply to the list and to the map alike */
+        function fits(r) {
+            var any = state.lo === 0 && state.hi === SIZES.length - 1;
+            if (!any && (!r.size || r.size < SIZES[state.lo] || r.size > SIZES[state.hi])) return false;
             var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-            return state.rows[state.tab].filter(function(r) {
-                if (state.port && r.port !== state.port) return false;
-                return words.every(function(w) { return r.text.indexOf(w) !== -1; });
-            });
+            return words.every(function(w) { return r.text.indexOf(w) !== -1; });
+        }
+        function visible() {
+            return state.rows[state.tab].filter(function(r) { return (!state.port || r.port === state.port) && fits(r); });
+        }
+        function sizeText() {
+            var lo = SIZES[state.lo], hi = SIZES[state.hi], f = function(n) { return n.toLocaleString('en-US'); };
+            if (lo === 0 && hi === Infinity) return 'any';
+            if (hi === Infinity) return 'from ' + f(lo) + ' t';
+            if (lo === 0) return 'up to ' + f(hi) + ' t';
+            return f(lo) + ' – ' + f(hi) + ' t';
         }
 
         function row(r) {
@@ -1327,19 +1242,26 @@
 
         function render() {
             var list = $('mk-list'), all = visible(), rows = state.rows;
+            var filtered = state.port || state.q || state.lo > 0 || state.hi < SIZES.length - 1;
             list.textContent = '';
             all.slice(0, state.shown).forEach(function(r) { list.appendChild(row(r)); });
             if (!all.length) list.appendChild(el('p', 'Nothing matches right now. Send us an enquiry and we will look for you.', 'mk-empty'));
             $('mk-more').hidden = all.length <= state.shown;
             $('mk-tab-cargo').className = 'inquiry-tab' + (state.tab === 'cargo' ? ' active' : '');
             $('mk-tab-vessel').className = 'inquiry-tab' + (state.tab === 'vessel' ? ' active' : '');
-            $('mk-tab-cargo').textContent = 'Cargoes (' + rows.cargo.length + ')';
-            $('mk-tab-vessel').textContent = 'Open vessels (' + rows.vessel.length + ')';
+            $('mk-tab-cargo').textContent = 'Cargoes (' + rows.cargo.filter(fits).length + ')';
+            $('mk-tab-vessel').textContent = 'Open vessels (' + rows.vessel.filter(fits).length + ')';
+            $('mk-size-text').textContent = sizeText();
+            ['cargo', 'vessel'].forEach(function(k) {
+                $('mk-kind-' + k).className = 'mk-kind' + (state.kinds[k] ? ' on' : '');
+                $('mk-kind-' + k).setAttribute('aria-pressed', state.kinds[k] ? 'true' : 'false');
+            });
             var chip = $('mk-port');
             chip.className = 'mk-port' + (state.port ? ' on' : '');
             chip.textContent = state.port ? (state.portName || state.port) + '  ×' : '';
             var noun = state.tab === 'cargo' ? (all.length === 1 ? 'cargo' : 'cargoes') : (all.length === 1 ? 'open vessel' : 'open vessels');
-            $('mk-count').textContent = all.length + ' ' + noun + (state.port || state.q ? ' match' + (all.length === 1 ? 'es' : '') : ' on the market now');
+            $('mk-count').textContent = all.length + ' ' + noun + (filtered ? ' match' + (all.length === 1 ? 'es' : '') : ' on the market now');
+            drawDots();
         }
 
         function show(tab) { state.tab = tab; state.shown = PAGE; render(); }
@@ -1348,6 +1270,26 @@
         $('mk-search').addEventListener('input', function() { state.q = this.value; state.shown = PAGE; render(); });
         $('mk-port').addEventListener('click', function() { state.port = ''; state.shown = PAGE; render(); });
         $('mk-more').addEventListener('click', function() { state.shown += PAGE; render(); });
+        ['cargo', 'vessel'].forEach(function(k) {
+            $('mk-kind-' + k).addEventListener('click', function() {
+                var other = k === 'cargo' ? 'vessel' : 'cargo';
+                state.kinds[k] = !state.kinds[k];
+                if (!state.kinds[k] && !state.kinds[other]) state.kinds[other] = true;   /* one of the two always stays on */
+                if (!state.kinds[state.tab]) state.tab = state.tab === 'cargo' ? 'vessel' : 'cargo';
+                state.shown = PAGE;
+                render();
+            });
+        });
+        function slide(moved) {
+            var lo = +$('mk-size-lo').value, hi = +$('mk-size-hi').value;
+            if (lo > hi) { if (moved === 'lo') hi = lo; else lo = hi; }
+            $('mk-size-lo').value = state.lo = lo;
+            $('mk-size-hi').value = state.hi = hi;
+            state.shown = PAGE;
+            render();
+        }
+        $('mk-size-lo').addEventListener('input', function() { slide('lo'); });
+        $('mk-size-hi').addEventListener('input', function() { slide('hi'); });
 
         /* ---- request form ---- */
         var modal = $('mk-modal'), form = $('mk-form'), status = $('mk-status');
@@ -1395,6 +1337,38 @@
                 });
         });
 
+        /* ---- the visitor's own position, next to the map ---- */
+        ['vessel', 'cargo'].forEach(function(kind) {
+            var mine = $('mk-place-' + kind), note = mine.querySelector('.mk-status'), send = mine.querySelector('.form-submit');
+            $('mk-place-tab-' + kind).addEventListener('click', function() {
+                ['vessel', 'cargo'].forEach(function(k) {
+                    $('mk-place-' + k).hidden = k !== kind;
+                    $('mk-place-tab-' + k).className = 'inquiry-tab' + (k === kind ? ' active' : '');
+                });
+            });
+            mine.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var body = new URLSearchParams(new FormData(mine));
+                body.set('kind', kind);
+                send.disabled = true;
+                note.className = 'mk-status'; note.textContent = 'Sending…';
+                fetch(API + '/position', { method: 'POST', body: body })
+                    .then(function(r) { return r.status; }, function() { return 0; })
+                    .then(function(code) {
+                        send.disabled = false;
+                        if (code === 200) {
+                            note.className = 'mk-status good';
+                            note.textContent = 'Thank you. Your position is with our desk — we will reply to ' + mine.elements.email.value.trim() + '.';
+                            mine.reset();
+                        } else {
+                            note.className = 'mk-status bad';
+                            note.textContent = code === 400 ? 'Please check the required fields and your email address.'
+                                : 'We could not send it. Please write to info@montlinechartering.com.';
+                        }
+                    });
+            });
+        });
+
         /* ---- map: land outline and one mark per port ---- */
         function asset(tag, attrs) {
             return new Promise(function(done, fail) {
@@ -1404,60 +1378,67 @@
                 document.head.appendChild(node);
             });
         }
-        function drawMap() {
+        function pick(k, kind) {
+            state.port = k; state.portName = state.names[k] || k; state.tab = kind; state.shown = PAGE;
+            render();
+            $('mk-count').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        /* a port shows one dot for its cargoes and one for its open vessels, side by side */
+        function drawDots() {
+            var L = window.L;
+            if (!state.map || !L) return;
+            if (state.dots) state.dots.remove();
+            state.dots = L.layerGroup().addTo(state.map);
             var ports = {};
             ['cargo', 'vessel'].forEach(function(kind) {
+                if (!state.kinds[kind]) return;
                 state.rows[kind].forEach(function(r) {
                     var at = state.coords[r.port];
-                    if (!at) return;
-                    var p = ports[r.port] || (ports[r.port] = { at: at, cargo: 0, vessel: 0, name: '' });
+                    if (!at || !fits(r)) return;
+                    var p = ports[r.port] || (ports[r.port] = { at: at, cargo: 0, vessel: 0 });
                     p[kind] += 1;
                 });
             });
-            var names = {};
-            (state.raw.cargoes || []).forEach(function(x) { names[key(x.load_port)] = String(x.load_port).trim(); });
-            (state.raw.positions || []).forEach(function(x) { names[key(x.open_place)] = String(x.open_place).trim(); });
+            Object.keys(ports).forEach(function(k) {
+                var p = ports[k], pin = document.createElement('div'), width = 0, height = 0;
+                [['cargo', 'cargo', 'cargoes'], ['vessel', 'open vessel', 'open vessels']].forEach(function(d) {
+                    var n = p[d[0]];
+                    if (!n) return;
+                    var size = Math.round(11 + Math.min(20, Math.sqrt(n) * 4));
+                    var dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'mk-dot mk-' + d[0];
+                    dot.style.width = dot.style.height = size + 'px';
+                    dot.title = (state.names[k] || k) + ' — ' + n + ' ' + (n === 1 ? d[1] : d[2]);
+                    dot.setAttribute('aria-label', dot.title);
+                    dot.addEventListener('click', function(e) { e.stopPropagation(); pick(k, d[0]); });
+                    pin.appendChild(dot);
+                    width += size + 1; height = Math.max(height, size);
+                });
+                L.marker(p.at, { icon: L.divIcon({ className: 'mk-pin', html: pin, iconSize: [width, height] }),
+                    keyboard: false }).addTo(state.dots);
+            });
+        }
+        function drawMap() {
             Promise.all([asset('link', { rel: 'stylesheet', href: 'vendor/leaflet/leaflet.css' }),
                          asset('script', { src: 'vendor/leaflet/leaflet.js' })]).then(function() {
                 var L = window.L;
-                var map = L.map('mk-map', { scrollWheelZoom: false, attributionControl: false,
+                state.map = L.map('mk-map', { scrollWheelZoom: false, attributionControl: false,
                     minZoom: 2, maxZoom: 8, maxBounds: [[-75, -200], [85, 200]], zoomSnap: .5 }).setView([40, 24], 4);
                 fetch('vendor/leaflet/world.geojson').then(function(r) { return r.json(); }).then(function(world) {
                     L.geoJSON(world, { interactive: false, renderer: L.canvas(),
-                        style: { color: '#b4c2cf', weight: .6, fillColor: '#fbfbf8', fillOpacity: 1 } }).addTo(map).bringToBack();
+                        style: { color: '#b4c2cf', weight: .6, fillColor: '#fbfbf8', fillOpacity: 1 } }).addTo(state.map).bringToBack();
                 }).catch(function() {});
-                function pick(k, kind) {
-                    state.port = k; state.portName = names[k] || k; state.tab = kind; state.shown = PAGE;
-                    render();
-                    $('mk-count').scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                /* a port shows one dot for its cargoes and one for its open vessels, side by side */
-                Object.keys(ports).forEach(function(k) {
-                    var p = ports[k], pin = document.createElement('div'), width = 0, height = 0;
-                    [['cargo', 'cargo', 'cargoes'], ['vessel', 'open vessel', 'open vessels']].forEach(function(d) {
-                        var n = p[d[0]];
-                        if (!n) return;
-                        var size = Math.round(11 + Math.min(20, Math.sqrt(n) * 4));
-                        var dot = document.createElement('button');
-                        dot.type = 'button';
-                        dot.className = 'mk-dot mk-' + d[0];
-                        dot.style.width = dot.style.height = size + 'px';
-                        dot.title = (names[k] || k) + ' — ' + n + ' ' + (n === 1 ? d[1] : d[2]);
-                        dot.setAttribute('aria-label', dot.title);
-                        dot.addEventListener('click', function(e) { e.stopPropagation(); pick(k, d[0]); });
-                        pin.appendChild(dot);
-                        width += size + 1; height = Math.max(height, size);
-                    });
-                    L.marker(p.at, { icon: L.divIcon({ className: 'mk-pin', html: pin, iconSize: [width, height] }),
-                        keyboard: false }).addTo(map);
-                });
+                state.map.invalidateSize();
+                drawDots();
             }).catch(function() { $('mk-map').style.display = 'none'; });
         }
 
         function load() {
             fetch(API + '/market.json').then(function(r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function(data) {
                 var newest = function(a, b) { return a.listed < b.listed ? 1 : (a.listed > b.listed ? -1 : 0); };
-                state.raw = data;
+                (data.cargoes || []).forEach(function(x) { state.names[key(x.load_port)] = String(x.load_port).trim(); });
+                (data.positions || []).forEach(function(x) { state.names[key(x.open_place)] = String(x.open_place).trim(); });
                 state.coords = data.coords || {};
                 state.rows.cargo = (data.cargoes || []).map(function(x) { return shape('cargo', x); }).sort(newest);
                 state.rows.vessel = (data.positions || []).map(function(x) { return shape('vessel', x); }).sort(newest);
@@ -1468,14 +1449,7 @@
                 $('mk-count').textContent = 'The live list is not available right now. Send us an enquiry — we typically respond within 2-4 hours.';
             });
         }
-        if ('IntersectionObserver' in window) {
-            var watch = new IntersectionObserver(function(seen) {
-                if (seen.some(function(s) { return s.isIntersecting; })) { watch.disconnect(); load(); }
-            }, { rootMargin: '800px' });
-            watch.observe(section);
-        } else {
-            load();
-        }
+        load();   /* the map is the first thing on the page */
     })();
     </script>
 </body>
