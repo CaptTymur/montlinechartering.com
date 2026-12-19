@@ -404,6 +404,22 @@
             font-size: .78rem; color: var(--muted);
             background: rgba(255,255,255,.9); padding: .3rem .6rem; border-radius: 3px;
         }
+        .mk-legend {
+            position: absolute; right: 1rem; top: .8rem; z-index: 500;
+            display: flex; gap: .9rem; font-size: .78rem; color: var(--ink);
+            background: rgba(255,255,255,.92); padding: .35rem .7rem; border-radius: 3px;
+        }
+        .mk-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+        .mk-legend i, .mk-dot {
+            display: block; border-radius: 50%; border: 1.5px solid #fff;
+            box-shadow: 0 0 0 1px rgba(10,22,40,.15);
+        }
+        .mk-legend i { width: 11px; height: 11px; }
+        .mk-cargo { background: #0b5c75; }
+        .mk-vessel { background: #d9822b; }
+        .mk-pin { display: flex; align-items: center; justify-content: center; gap: 1px; background: none; border: none; }
+        .mk-dot { cursor: pointer; opacity: .9; padding: 0; }
+        .mk-dot:hover { opacity: 1; }
         .mk-bar {
             display: flex; flex-wrap: wrap; gap: .9rem; align-items: center;
             margin-bottom: 1.25rem;
@@ -502,31 +518,6 @@
             content: ''; position: absolute;
             left: 0; top: 1.05rem;
             width: 10px; height: 1px; background: var(--accent);
-        }
-
-        /* ---------- Intelligence promo ---------- */
-        .intel-promo {
-            background: var(--ink);
-            padding: 5rem 2rem;
-        }
-        .intel-inner {
-            max-width: 1200px; margin: 0 auto;
-            display: grid; grid-template-columns: 1fr auto; gap: 3rem;
-            align-items: center;
-        }
-        .intel-text .lbl {
-            font-size: .75rem; font-weight: 600;
-            text-transform: uppercase; letter-spacing: .22em;
-            color: #6fb8cc; margin-bottom: 1rem;
-        }
-        .intel-text h2 {
-            font-size: clamp(1.5rem, 2.5vw, 2rem);
-            font-weight: 600; color: #fff;
-            margin-bottom: 1rem; letter-spacing: -0.015em;
-        }
-        .intel-text p {
-            color: #a3b0c4; font-size: 1rem;
-            line-height: 1.65; max-width: 60ch;
         }
 
         /* ---------- Team ---------- */
@@ -642,7 +633,6 @@
             .stats-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
             .stat { border-left: none; padding-left: 0; }
             .contact-grid { grid-template-columns: 1fr 1fr; }
-            .intel-inner { grid-template-columns: 1fr; gap: 2rem; }
             .footer-grid { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 700px) {
@@ -918,7 +908,7 @@
             <h2 class="section-title">What we can work for you today.</h2>
             <p class="section-desc">Cargo orders and open vessels circulated in the market over the last four days. Choose a position and send a request — our desk comes back with the details.</p>
 
-            <div class="mk-map" id="mk-map"><div class="mk-map-note">Select a port to see what is there</div></div>
+            <div class="mk-map" id="mk-map"><div class="mk-map-note">Select a port to see what is there</div><div class="mk-legend"><span><i class="mk-cargo"></i>Cargoes</span><span><i class="mk-vessel"></i>Open vessels</span></div></div>
 
             <div class="mk-bar">
                 <div class="inquiry-tabs">
@@ -1010,21 +1000,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Intelligence promo -->
-    <div class="intel-promo">
-        <div class="intel-inner">
-            <div class="intel-text">
-                <div class="lbl">Captain Tymur Intelligence</div>
-                <h2>Looking for structured maritime intelligence?</h2>
-                <p>Route risk, sanctions-aware signals, decision memos and a weekly intelligence memo for owners, brokers and operators — published as a separate advisory product.</p>
-            </div>
-            <a href="https://intelligence.capt-tymur.com/" target="_blank" rel="noopener" class="btn btn-primary">
-                Visit Intelligence
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-            </a>
-        </div>
-    </div>
 
     <!-- Team -->
     <section class="section-alt" id="team">
@@ -1172,7 +1147,6 @@
                     <ul>
                         <li><a href="#market">Cargoes &amp; Vessels</a></li>
                         <li><a href="#circulation">Circulars</a></li>
-                        <li><a href="https://intelligence.capt-tymur.com/" target="_blank" rel="noopener">Captain Tymur Intelligence</a></li>
                     </ul>
                 </div>
             </div>
@@ -1452,19 +1426,30 @@
                     L.geoJSON(world, { interactive: false, renderer: L.canvas(),
                         style: { color: '#b4c2cf', weight: .6, fillColor: '#fbfbf8', fillOpacity: 1 } }).addTo(map).bringToBack();
                 }).catch(function() {});
+                function pick(k, kind) {
+                    state.port = k; state.portName = names[k] || k; state.tab = kind; state.shown = PAGE;
+                    render();
+                    $('mk-count').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                /* a port shows one dot for its cargoes and one for its open vessels, side by side */
                 Object.keys(ports).forEach(function(k) {
-                    var p = ports[k], n = p.cargo + p.vessel;
-                    var label = (names[k] || k) + ' — ' + [p.cargo ? p.cargo + (p.cargo === 1 ? ' cargo' : ' cargoes') : '',
-                        p.vessel ? p.vessel + (p.vessel === 1 ? ' vessel' : ' vessels') : ''].filter(Boolean).join(', ');
-                    L.circleMarker(p.at, { radius: 5 + Math.min(11, Math.sqrt(n) * 2), color: '#ffffff', weight: 1.5,
-                        fillColor: '#0b5c75', fillOpacity: .85 })
-                        .bindTooltip(label, { direction: 'top' })
-                        .on('click', function() {
-                            state.port = k; state.portName = names[k] || k; state.shown = PAGE;
-                            if (!state.rows[state.tab].some(function(r) { return r.port === k; })) state.tab = state.tab === 'cargo' ? 'vessel' : 'cargo';
-                            render();
-                            $('mk-count').scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }).addTo(map);
+                    var p = ports[k], pin = document.createElement('div'), width = 0, height = 0;
+                    [['cargo', 'cargo', 'cargoes'], ['vessel', 'open vessel', 'open vessels']].forEach(function(d) {
+                        var n = p[d[0]];
+                        if (!n) return;
+                        var size = Math.round(11 + Math.min(20, Math.sqrt(n) * 4));
+                        var dot = document.createElement('button');
+                        dot.type = 'button';
+                        dot.className = 'mk-dot mk-' + d[0];
+                        dot.style.width = dot.style.height = size + 'px';
+                        dot.title = (names[k] || k) + ' — ' + n + ' ' + (n === 1 ? d[1] : d[2]);
+                        dot.setAttribute('aria-label', dot.title);
+                        dot.addEventListener('click', function(e) { e.stopPropagation(); pick(k, d[0]); });
+                        pin.appendChild(dot);
+                        width += size + 1; height = Math.max(height, size);
+                    });
+                    L.marker(p.at, { icon: L.divIcon({ className: 'mk-pin', html: pin, iconSize: [width, height] }),
+                        keyboard: false }).addTo(map);
                 });
             }).catch(function() { $('mk-map').style.display = 'none'; });
         }
